@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limma English</title>
+<meta name="description" content="Limma helps founders and businesses find out whether an idea is worth the investment, with a clear business case as the basis for the decision.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* VOICE: calm, precise, one-person Swiss boutique; same system as the German Limma page.
+     IDEA: a business case cover sheet: title, one statement of purpose, the sign-off block.
+     PICTURE: typography only; the rail and hairlines carry the structure.
+     COLOUR and TYPE: warm paper, dark ink, muted petrol as the only accent; Sora + Public Sans.
+     LAYOUT: 1120px container, empty left rail, content column; hero, purpose, one-line sign-off. */
+  :root{
+    --paper:#F7F6F3;
+    --paper-raised:#FFFFFF;
+    --ink:#1B2226;
+    --ink-soft:#5C6569;
+    --line:#DEDDD7;
+    --accent:#2E7D82;
+    --accent-soft:#DEEDEC;
+
+    --font-display:"Sora", ui-sans-serif, system-ui, sans-serif;
+    --font-body:"Public Sans", ui-sans-serif, system-ui, sans-serif;
+
+    --fs-xs:0.75rem;
+    --fs-sm:0.875rem;
+    --fs-md:1.125rem;
+
+    --container:1120px;
+    --gutter:clamp(20px, 4vw, 40px);
+    --rail:148px;
+    --chapter-pad:clamp(40px, 6vw, 72px);
+    --top-gap:clamp(28px, 5.5vw, 68px);
+    --bar-pad:16px;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#12181A;
+      --paper-raised:#182022;
+      --ink:#EDEDEA;
+      --ink-soft:#9AA3A6;
+      --line:#28322F;
+      --accent:#4FB8B8;
+      --accent-soft:rgba(79,184,184,0.14);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#12181A;
+    --paper-raised:#182022;
+    --ink:#EDEDEA;
+    --ink-soft:#9AA3A6;
+    --line:#28322F;
+    --accent:#4FB8B8;
+    --accent-soft:rgba(79,184,184,0.14);
+    color-scheme:dark;
+  }
+
+  *, *::before, *::after{ box-sizing:border-box; min-width:0; }
+  html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font:16px/1.55 var(--font-body);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:clip;
+  }
+  h1, h2, p, ul{ margin:0; }
+  ul{ padding:0; list-style:none; }
+  a{ color:inherit; }
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:2px; }
+  ::selection{ background:var(--accent-soft); }
+
+  h1, h2{
+    font-family:var(--font-display);
+    font-weight:600;
+    text-wrap:balance;
+  }
+  h1{ font-size:clamp(1.6rem, 4.5vw, 3rem); line-height:1.04; letter-spacing:-0.03em; }
+
+  .container{ max-width:var(--container); margin-inline:auto; padding-inline:var(--gutter); }
+  .grid-rail{ display:grid; grid-template-columns:var(--rail) minmax(0, 1fr); align-items:baseline; }
+  .label{ display:block; font-size:var(--fs-xs); font-weight:500; letter-spacing:0.08em; color:var(--ink-soft); }
+
+  .page-wrap{ min-height:100dvh; display:flex; flex-direction:column; }
+
+  /* header */
+  .site-header{
+    position:sticky; top:0; z-index:20;
+    background:color-mix(in srgb, var(--paper) 88%, transparent);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+  }
+  .nav-row{ position:relative; display:flex; align-items:center; padding-top:var(--bar-pad); padding-bottom:calc(var(--bar-pad) / 2); }
+  .nav-row::after{ display:none; }
+  .nav-divider{ height:1px; background:var(--line); }
+  .brand{ font-family:var(--font-display); font-weight:700; font-size:clamp(3.2rem, 9vw, 6rem); letter-spacing:-0.02em; line-height:1.2; text-decoration:none; margin-left:0; }
+  .brand span{ color:var(--accent); }
+
+  /* hero — equal space above and below content */
+  main{ flex:1; display:flex; flex-direction:column; }
+  .hero{ flex:1; display:flex; flex-direction:column; justify-content:center; padding-block:0; }
+  #contact{ border-top:1px solid var(--line); padding-block:var(--bar-pad) var(--top-gap); }
+  #contact{ border-top:0; padding-top:0; padding-bottom:var(--top-gap); }
+  .hero-body{ grid-column:1 / -1; }
+
+  /* sections */
+  .chapter{ border-top:1px solid var(--line); padding-block:var(--chapter-pad); scroll-margin-top:72px; }
+  .purpose{
+    margin-top:clamp(16px, 2.2vw, 24px); max-width:60ch;
+    display:flex; flex-direction:column; gap:10px;
+    font-size:clamp(0.9375rem, 1.44vw, 1.0625rem); line-height:1.5; color:var(--ink);
+  }
+  .purpose ul{ margin-top:6px; display:flex; flex-direction:column; gap:2px; }
+  .purpose ul li{ position:relative; padding-left:1.1em; }
+  .purpose ul li::before{ content:"–"; position:absolute; left:0; color:var(--ink-soft); }
+  @media (min-width:600px){ h1{ white-space:nowrap; } }
+
+  /* sign-off: one line */
+  .sign{
+    display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 0;
+    border-top:1px solid var(--line); padding-top:var(--bar-pad);
+    font-size:var(--fs-sm); color:var(--ink-soft);
+  }
+  .sign li{ white-space:nowrap; }
+  .sign li + li::before{ content:"·"; margin-inline:12px; color:var(--line); }
+  .sign a{ text-decoration:none; border-bottom:1px solid var(--line); transition:color .2s ease, border-color .2s ease; }
+  .sign a:hover{ color:var(--accent); border-color:var(--accent); }
+
+
+  @media (max-width:879px){
+    .grid-rail{ grid-template-columns:minmax(0, 1fr); }
+    .hero-body{ grid-column:1; }
+    .sign{ grid-column:1; }
+    .nav-row::after{ left:var(--gutter); }
+    .brand{ margin-left:0; }
+  }
+  @media (max-width:480px){
+    :root{ --bar-pad:14px; }
+    .brand{ font-size:1.75rem; }
+    .sign{ gap:6px 16px; }
+    .sign li + li::before{ content:none; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{ scroll-behavior:auto; }
+    *, *::before, *::after{ transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container page-wrap">
+  <header class="site-header">
+    <div class="nav-row">
+      <a class="brand" href="#top" aria-label="Limma, back to top">Limma<span>.</span></a>
+    </div>
+    <div class="nav-divider"></div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1>Putting your idea on paper</h1>
+      <p class="purpose">Helping businesses find out whether an idea is worth the investment. Your idea is thought through and put into numbers to build a clear business case and a solid basis for your decision.</p>
+    </section>
+
+    <section id="contact" class="chapter" aria-label="Contact">
+      <ul class="sign">
+        <li>Patrick Staub</li>
+        <li>Zurich, Switzerland</li>
+        <li><a href="mailto:contact@limma.ch">contact@limma.ch</a></li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+</body>
+</html>
